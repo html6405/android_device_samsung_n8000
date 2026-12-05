@@ -1,5 +1,16 @@
 # GT-N8000 LineageOS 23.2 preview changelog
 
+## 2026-12-05 — Ex4 boot splash and MediaCodec preview
+
+ROM package: `lineage-23.2-20261205-HTML6405-n8000.zip` (690,225,584 bytes)
+Incremental: `1796460897`
+SHA-256: `e6e72253ba71a6c7f8c9fa177c168ecf58ad543c3af85ce46d590b7c80ee5c99`
+
+- The exact ROM ZIP passed TWRP installation, Enforcing boot and installed logo verification on GT-N8000. Prime Video presented frames after forward and backward seeking, with an empty crash buffer.
+
+- Package the compact Ex4 boot splash. The final artwork was visually checked on a GT-N8000 after a reboot. The existing PARAM initialization runs only when the device has no `/data/.param.info` marker, so an update on an already initialized device may retain its current splash.
+- Return immediately after rejecting an invalid-state or asynchronous input dequeue request in MediaCodec, preventing a second reply to the same request. The preceding test build passed a short Prime Video stream and forward/backward seeking with Samsung H.264 decoding and clean picture and audio. The original intermittent decoder release still needs a reproducer.
+
 ## 2026-11-24 — VFP kernel preview
 
 - Add the upstream ARM VFP hotplug fix to clear the cached hardware owner when a CPU goes offline.
