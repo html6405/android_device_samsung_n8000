@@ -1,33 +1,31 @@
 # GT-N8000 LineageOS 21 changelog
 
-## Source maintenance
+## 2026-12-25 — Galaxy Note 10.1 3G
 
-The maintained repositories use `lineage-21.0-2026`; see the [pinned source manifest](release-source-manifest.xml). Backports are recorded as individual fixes with their original source or explicit LOS21 adaptation. This source-history/documentation cleanup does not change the published ROM ZIP.
+[Release](https://github.com/html6405/android_device_samsung_n8000/releases/tag/21.0-20261225-n8000) · [ROM](https://github.com/html6405/android_device_samsung_n8000/releases/download/21.0-20261225-n8000/21.0-20261225-HTML6405-n8000.zip) · [SHA-256](https://github.com/html6405/android_device_samsung_n8000/releases/download/21.0-20261225-n8000/21.0-20261225-HTML6405-n8000.zip.sha256) · [Previous public build](https://github.com/html6405/android_device_samsung_n8000/releases/tag/lineage-21.0-20261202)
 
-## 2026-11-22 — Experimental
+Build `eng.html64.20261225.110716` for **GT-N8000 only**, Android 14. The security patch level remains **2024-08-05**.
 
-[Release](https://github.com/html6405/android_device_samsung_n8000/releases/tag/lineage-21.0-20261122) · [ROM](https://github.com/html6405/android_device_samsung_n8000/releases/download/lineage-21.0-20261122/lineage-21.0-20261122-HTML6405-n8000.zip) · [SHA-256 sidecar](https://github.com/html6405/android_device_samsung_n8000/releases/download/lineage-21.0-20261122/lineage-21.0-20261122-HTML6405-n8000.zip.sha256).
+### Changes since December 2
 
-`lineage-21.0-20261122-HTML6405-n8000.zip` — **618126733 bytes**, SHA-256 `95402542b87045b5be9d3027d1180406e3d25e5745f02191a4f72816ecdb1df7`. Android 14; security patch **2024-08-05** unchanged. OTA incremental `eng.html64.20261122.085904`, timestamp `1795334343`.
+- Added an analog dock option in the call audio picker when a compatible dock is connected. The audio HAL keeps the voice path and tablet microphone active on the dock. The modem call volume is reapplied when the route changes.
+- Updated desk docking to preserve the current app's UI mode. Dock and undock sounds are enabled by default.
+- Moved Wi-Fi sleep control to a dedicated service and prepared WLAN calibration before Android starts Wi-Fi.
+- Configured 1 GiB of zRAM and shortened the dirty-page expiry interval to five seconds.
+- Added quota support to the kernel and kept the existing SYSTEM partition budget. This update does not repartition the tablet.
+- Bounded the length of legacy Exynos4 GNSS sentences and copied the supplied bytes before passing them to Android.
+- Updated the Updater issue-report link and kept the device-specific release archive accessible.
 
-### Changes and evidence
+### December 25 package checks
 
-- Restore working Bluetooth cellular call audio with the legacy-controller CVSD policy and matching RIL audio-path ABI/enum corrections; preserve the prior AIF2/SCO mixer fixes. Two-way headset calls, Bluetooth media and speaker playback passed the observed tests. Call volume routing and cached-volume reapplication are corrected.
-- Complete skipped single-SIM data commands and publish a subscription that becomes ready late; the user confirmed the mobile-data indication. This is not exhaustive carrier/APN/SMS validation.
-- Route the Exynos4 audio service's framework AIDL clients through system Binder and permit typed SystemSuspend access. A 26-acquisition wake-lock probe passed (about 68 ms total); prior missing-SystemSuspend errors did not recur in the checked interval.
-- Label the legacy Mali/UMP/secion/gralloc/mapper/allocator libraries for in-process use and permit the observed radio-domain ION write. The previous Phone UI EGL/allocator crash was resolved in the tested path.
-- Report the standard Wacom pen-inserted switch; The input device now exposes SW_PEN_INSERTED instead of SW_MUTE_DEVICE; the false hardware microphone block cleared after reboot. The user completed pen and microphone/privacy checks. DT2W and the refined sec_keyboard_kill workaround remain enabled/preserved.
-- Permit the observed Wi-Fi helper file-attribute lookup. Attempts by RIL to inspect private application database paths remain intentionally blocked; the fallback is retained.
+- Verified the signed ZIP and updated the December 2 build (`eng.html64.20261202.205958`) without wiping user data. The installed kernel matched the package, recovery was unchanged and Android booted Enforcing.
+- With SIM: cold start, mobile data and call audio on the tablet, Bluetooth headset and analog dock passed. The narrowband CVSD setting was already present on December 2. Codec negotiation was not captured during this call.
+- Without SIM: Wi-Fi connected after a short wake cycle, the same boot stayed up for over 2½ hours, and the crash log was empty at the check. The kernel reported packed eMMC commands disabled. A 2 MiB internal-storage sync/readback passed and the system reported about 1 GiB of active zRAM swap.
+- We skipped the unplugged deep-sleep test with SIM. Prolonged standby, network recovery after waking, the previous graphics crash and green Prime previews remain open. No new SMS, camera, GPS fix, external storage or full S Pen validation is claimed.
 
-### Remaining limits
+### 2026-12-02 — Previous public release
 
-SurfaceFlinger long-standby/resume SIGSEGV remains open: the latest short regression test does not establish a long-term fix. Intermittent green Prime preview artifacts remain unresolved. HEVC stays deliberately unadvertised; no HEVC/DRM compatibility claim. Camera remains HAL1/OpenCamera; Camera3/Aperture migration and GPS changes are deferred. No required keyboard/Bluetooth workaround was removed.
-
-The latest no-USB test measured **26m59s cumulative real system suspend** across nine sleep/resume cycles, with the same boot and no new crash, ANR, tombstone or SELinux denial after its baseline. This was not one continuous long sleep. SIM had been deliberately removed during that interval, so the earlier cellular tests are separate evidence.
-
-SELinux is **Enforcing**, but `SELINUX_IGNORE_NEVERALLOWS := true` and existing legacy exceptions remain. An independent assertion-enabled CIL check fails with **344 existing violation blocks** both before and after subtracting the ten new audio-Binder/radio-ION grants; no additional normalized violation was reported for those grants. This is not full neverallow or security compliance. Security patch level remains **2024-08-05**.
-
-The 2026-11-21 entry below is historical and describes that earlier package, including tests that were still pending then.
+The [December 2 fs_mgr build](https://github.com/html6405/android_device_samsung_n8000/releases/tag/lineage-21.0-20261202) booted with SELinux Enforcing and was the starting point for the December 25 update. The older records below describe earlier test builds.
 
 ## 2026-11-21 — Experimental
 
@@ -69,4 +67,4 @@ ROM: [`lineage-21.0-20261121-HTML6405-n8000.zip`](https://github.com/html6405/an
 - GPS fix, full pen/dock/camera behavior, voice/SMS/data, broad audio routing, clean setup and app combinations are not comprehensively tested.
 - Fresh final OTA metadata is verified; the earlier test archive's `1743884445` / `eng.html64.20250405.222046` fields are superseded. The public release assets and checksum are linked above; automatic feed delivery remains unvalidated.
 
-N8010 is the next model for its own build and hardware validation. N8000 evidence does not validate N8010, N8013 or N8020. See [README](README.md) for requirements, test limits and the intended model-specific release workflow.
+These results apply only to GT-N8000. See [README](README.md) for current installation instructions and test limits.
