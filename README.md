@@ -1,67 +1,59 @@
-# Samsung Galaxy Note 10.1 (3G) — GT-N8000
+# LineageOS 23.2 for Samsung Galaxy Note 10.1 3G (GT-N8000)
 
-[November 24 VFP kernel preview](https://github.com/html6405/android_device_samsung_n8000/releases/tag/lineage-23.2-20261124-vfp-preview) for GT-N8000. Install manually using the release instructions.
-
-Device configuration for **unofficial LineageOS 23.2 / Android 16**, maintained by [html6405](https://github.com/html6405). Device codenames include `p4noterf` / `p4noterfxx`.
+Unofficial Android 16 experimental build for **GT-N8000** (`p4noterf` / `p4noterfxx`). Earlier bring-up used a 32 GB unit. Other Galaxy Note 10.1 variants require their own packages.
 
 ## Downloads
 
-- [2026-11-22 Enforcing experimental release](https://github.com/html6405/android_device_samsung_n8000/releases/tag/lineage-23.2-20261122)
-- [ROM ZIP](https://github.com/html6405/android_device_samsung_n8000/releases/download/lineage-23.2-20261122/lineage-23.2-20261122-HTML6405-n8000.zip)
-- [SHA-256 checksum](https://github.com/html6405/android_device_samsung_n8000/releases/download/lineage-23.2-20261122/lineage-23.2-20261122-HTML6405-n8000.zip.sha256)
-- [Previous 2026-11-21 Permissive release](https://github.com/html6405/android_device_samsung_n8000/releases/tag/lineage-23.2-20261121)
-- [Previous 2026-11-13 release](https://github.com/html6405/android_device_samsung_n8000/releases/tag/lineage-23.2-20261113)
+- [December 26, 2026 release • build `1798279906`](https://github.com/html6405/android_device_samsung_n8000/releases/tag/lineage-23.2-20261226)
+- [ROM ZIP](https://github.com/html6405/android_device_samsung_n8000/releases/download/lineage-23.2-20261226/lineage-23.2-20261226-HTML6405-n8000.zip) • [SHA-256 file](https://github.com/html6405/android_device_samsung_n8000/releases/download/lineage-23.2-20261226/lineage-23.2-20261226-HTML6405-n8000.zip.sha256)
+- [Changelog](CHANGELOG.md) • [Previous releases](https://github.com/html6405/android_device_samsung_n8000/releases)
 
-2026-11-22 full build: **690,402,336 bytes**; incremental `1795369378`; SHA-256: `1f083b4ff63eaa0606b7243947323f1579a7cc5a0be0604edcc326fe29c28bd4`.
+`lineage-23.2-20261226-HTML6405-n8000.zip` • 684,025,375 bytes
 
-The 2026-11-21 package remains a separate Permissive baseline: 690,405,912 bytes, SHA-256 `443563c69c8e1ff5ead5d74f8af8210e3a8418833335f779e0b57074d44a13c5`.
+SHA-256 `3fa564ad909cfa80c4a01489e33a2bcc7c54170de78bc01f2d05798a0aaad218`
 
-This is a development preview. Current testing is on a **32 GB GT-N8000**; 16 GB units and other variants are not verified. **N8010/N8013 share the separate N8010 build; N8020 also requires its own build.**
-
-## Required partition layout and installation
+## Installation
 
 This build requires **2 GiB SYSTEM, 152 MiB CACHE and a 524,288,000-byte vendor partition**, with a compatible custom recovery. The ROM ZIP assumes this layout already exists; it does not change the partition table. Do not flash it onto an unprepared stock layout. For devices that need the layout changed, use the separate [Exynos4 System 2 GiB repartitioner](https://github.com/html6405/exynos4-repartition/releases) and read its device-specific support notes first. The repartitioner is a separate, potentially destructive operation and is not part of routine ROM updates. Its N8000 profile has been tested on 16 GB and 32 GB units; this ROM has only been tested on one 32 GB N8000.
 
-Keep independent backups of personal data and EFS. Verify the ZIP with the supplied checksum before installing it in recovery. Updating a compatible existing LOS 23 test installation without wiping data was tested; stock-ROM migration and clean-install combinations have not been validated. The recovery partition was checked byte-for-byte before installation and again after installation in recovery; it remained unchanged.
+1. Back up your files, EFS and the current installation independently. Confirm the model, physical partition sizes and recovery compatibility.
+2. Download the ZIP and its checksum into the same folder. Run `sha256sum -c lineage-23.2-20261226-HTML6405-n8000.zip.sha256` before flashing.
+3. For an update from build `1797886056`, flash the full ZIP in compatible TWRP without wiping data. Reboot and check the installed build number, SIM and add-ons. This was the upgrade path tested here.
+4. For a fresh install, follow the clean-install procedure for your current partition layout. Boot the Vanilla ROM fully once before returning to legacy TWRP for any optional microG installation. Back up before changing ROMs. Stock migration was not tested on this ZIP.
 
-## Bring-up status
+## Calls and USB
 
-The complete 2026-11-22 ZIP was flashed over the existing LOS 23 installation without wiping or repartitioning. Its packaged kernel was independently matched against installed readback; Android booted SELinux **Enforcing**. The original keyboard driver is retained: experimental dock wake/lifecycle changes were reverted after a long-sleep freeze. Automatic software-keyboard handling remains unresolved.
+- In a cellular call, volume now follows the selected output. Switching between the speaker and the analog dock reapplies the current call level.
+- On GT-N8000, the lowest speaker and analog dock steps reduce the modem downlink by up to 12 dB. The highest step keeps the original gain. The adjustment resets when the call ends.
+- Enabled the legacy USB transport option for GT-N8000 userdebug builds so ADB can restart as root with SELinux Enforcing.
 
-| Feature | Evidence and limits |
-| --- | --- |
-| New full-ZIP checks | Enforcing boot, Wi-Fi internet (2/2 ping replies), running audio/phone/SurfaceFlinger services, Maps map rendering and actual YouTube playback through Samsung `OMX.SEC.AVC.Decoder`. This bounded check does not establish long-term stability. |
-| Audio / Bluetooth | Earlier Enforcing runtime tests passed system/media sound, Prime playback and bidirectional calls through the tested Dots, followed by media audio. These full routing tests were not repeated on the new complete ZIP. |
-| AVC / HEVC | Earlier Prime playback/forward and backward seeks passed. Brief green bars in a small Prime preview and one self-recovering partial-image freeze after seeking remain unresolved. Platform HEVC decoding remains disabled. |
-| RIL | Calls, SMS and 2G/EDGE data passed earlier runtime tests. SIM was absent both before and after today's full-ZIP update; no new-ZIP outbound call/SMS/mobile-data pass is claimed. 3G remains untested. |
-| GPS / input | Earlier Enforcing runtime tests covered satellite acquisition/2D fix, S Pen and sensors; older bring-up acquired outdoor 3D fixes. These were not comprehensively repeated on the new ZIP. |
-| Dock keyboard | Original Samsung keyboard driver retained. Ordinary keyboard operation was tested earlier; boot detection, automatic software-keyboard behavior and long dock sleep/wake remain open. |
-| KernelSU | Optional manager recognized kernel 32676/UAPI 5 and Enforcing on the new ZIP. Earlier runtime tests exercised legitimate Ex4 root access and reboot persistence; recognition alone is not a new-ZIP root/security test. |
-| Recovery / data | Compatible-layout update preserved user apps/data; no wipe or repartition was performed. Recovery is excluded from automatic restoration. |
+- Updated from build `1797886056` in TWRP without wiping data. Verified the ZIP checksum on the tablet, read back BOOT, checked that recovery was unchanged and booted with SELinux Enforcing.
+- After restarting with a SIM, the tester confirmed audible volume control on both the speaker and the analog dock during a cellular call. The audio log showed all five gain levels on each route and a return to the speaker after undocking.
+- Switched ADB from shell to root and back with the same boot ID. ADB required authorization after the root restart. Three MTP-to-ADB-only round trips succeeded without unplugging the cable. This checks USB mode switching. File transfer needs separate validation.
 
-Known stability issues remain: historical Mali/SystemUI graphics crashes, intermittent USB/ADB transport and `ueventd` crashes in `UeventListener::ReadUevent`. The latter crash class is also documented on N8010 across earlier November builds and is **not fixed** by this release. Do not infer a new-ROM long-sleep pass from earlier runtime observations. An earlier Enforcing overnight observation retained responsive wake and about 8 h 14 min suspend-accounted time; battery fell 100% to 93% over about nine hours. This is neither a controlled battery benchmark nor validation of this complete ZIP.
+## Known issues and test limits
 
-Google apps are not bundled. Individually installed standard microG Services **0.3.18.252432** and Companion survived **one actual Vanilla update** without wiping: signatures/spoofing self-check, retained UID and compared permissions, four registered GCM apps, YouTube hardware playback and Maps rendering passed. Incoming push delivery and Play Integrity remain unverified for that test. The separately published [optional microG Recovery installer](https://github.com/html6405/exynos4-microg-installer/releases/tag/v0.1.0-rc1) recognizes GT-N8000. Its privileged installation and two repeat Vanilla OTA tests were performed on GT-N8010. Companion has also since been installed and booted under Enforcing on GT-N8000.
+**Media playback on an empty dock:** Docking during video playback can send sound to the analog dock even when nothing is plugged into its headphone jack. If the tablet falls silent, undock to use the built-in speakers. The call-volume changes apply only to calls.
 
-**Recommended for daily use on GT-N8000: [microG with Companion](https://github.com/html6405/exynos4-microg-installer/releases/tag/v0.1.0-rc1).** The tester reported a substantially quicker return to the lock screen after switching to Companion. App launch timings varied with uptime, account state and background load. The [microG with the original Play Store](https://github.com/html6405/exynos4-microg-installer/releases/tag/v0.1.0-phonesky-r7) preview installed and launched a test app under Enforcing on GT-N8000 with the r7 system configuration. Full r7 ZIP, Store self-update and Vanilla OTA validation are pending.
+USB detection can be delayed after a restart. If ADB shows `unauthorized`, unlock the tablet and check the debugging prompt. Legacy recovery may have trouble reading adopted storage. Historical graphics and USB stability issues remain under observation. Earlier builds were tested with Wi-Fi, GPS, S Pen, video playback and Bluetooth calls. These checks were not repeated on this ZIP.
 
-**Fresh installation with legacy TWRP.** After flashing Vanilla on a fresh or factory-reset device, boot Android fully once, then return to TWRP to install one Google-services add-on. This initializes the package state used by the installer checks. Installing the Exynos4 add-on immediately after the ROM in the same TWRP session is still pending validation. Follow the instructions for the exact add-on version.
+This experimental userdebug ROM includes KernelSU and privileged debugging support. SELinux is Enforcing. The legacy kernel and vendor components have security limitations, and KernelSU full UID checks are disabled. Keep debugging off outside testing.
 
-**Minimal-GApps is still in testing.** The GT-N8000 test build preserved the add-on across two reinstallations of the same Vanilla ROM and later installed an app through the Play Store. Initial setup coincided with severe lag and storage errors on the test unit. Repeat performance and first-boot installation tests are pending.
+## Optional apps
 
-This remains an experimental `userdebug` release. SELinux Enforcing does not imply complete policy or security hardening: existing domain exceptions, `SELINUX_IGNORE_NEVERALLOWS`, unauthenticated bring-up ADB policy and the legacy kernel/vendor stack remain. KernelSU full UID checks are disabled; root security hardening remains outstanding.
+The ROM ships Vanilla. Choose one supported [Exynos4 microG package](https://github.com/html6405/exynos4-microg-installer/releases) for your ROM and device if needed. Companion and the original Play Store are separate choices. Check the release notes for available SYSTEM space and update support. Verify add-ons after every upgrade.
 
 ## WebView compatibility
 
 The shared Exynos4 tree supplies `exynos4_webview_gles2`. Chromium's GPU-info collector requests ES3 and disables version fallback; Mali-400 only provides ES2. Enabling fallback prevents WebView from incorrectly forcing bitmap rendering and hiding normal video layers.
 
-The build carries the equivalent source patch plus a strict transformation for the verified ARM WebView **156.0.8078.47**. It checks the complete library hashes and instruction context, preserves APK layout, and signs the result normally. An unknown bundled WebView revision intentionally fails the build until compatibility is reviewed.
+The shared tree carries the equivalent source patch plus a strict transformation for the verified ARM WebView **156.0.8078.47**. It checks the complete library hashes and instruction context, preserves APK layout, and signs the result normally. An unknown bundled WebView revision intentionally fails the build until compatibility is reviewed.
 
 Later app-store/manual provider updates are not patched by this build step. An unpatched replacement provider can bring the video issue back. Carrying the source fix in a maintained WebView source build is the preferred long-term path.
 
 ## Sources and building
 
-This repository contains the device configuration, not the complete Android source tree. Matching proprietary blobs and the Exynos4 platform patches are required. The release's `source-revisions.json`, manifest and source supplement record build revisions, local patches and required configuration files. The snapshot includes local changes; it is provenance, not yet a complete public sync manifest. The planned LineageOS-UL publication is separate work.
+The [release source archive](https://github.com/html6405/android_device_samsung_n8000/releases/tag/lineage-23.2-20261226) provides the pinned manifest, additional repositories, build-time patches and kernel configuration. Use the listed revisions for this build. You also need the matching proprietary files and platform changes.
 
 Key shared trees:
 
@@ -91,6 +83,4 @@ http://www.apache.org/licenses/LICENSE-2.0
 
 ## Optional KernelSU Manager
 
-The manager is optional and linked separately; it is not bundled or uploaded with this ROM. Use [KernelSU v3.3.1 Manager 32680 (original upstream APK)](https://github.com/backslashxx/KernelSU/releases/download/v3.3.1/KernelSU_v3.3.1_32680-release.apk), ARM32/armeabi-v7a, UAPI 5,12138194bytes. SHA-256: `d3a813af25045ad745bec812bf76005b301e26b85f6b627c9e05c61482c3bc39`. Do not substitute “latest”32736 / UAPI 6. Existing KernelSU security configuration remains unchanged.
-
-Earlier N8000 runtime evidence includes legitimate Ex4 app root access and grant retention across reboots. On the new complete 2026-11-22 ZIP, the manager reported **Functioning**, kernel 32676-5, manager 32680-5, 32-bit and SELinux Enforcing. No new root grant was made in that bounded check. Full UID checks remain disabled; revocation/profile coverage and security hardening are not established.
+The ROM includes KernelSU. The manager is distributed separately. Check the kernel interface and 32-bit ARM compatibility before choosing a [manager release](https://github.com/backslashxx/KernelSU/releases). The USB root test above exercises ADB. App root grants require separate validation.
