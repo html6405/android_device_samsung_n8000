@@ -1,5 +1,23 @@
 # GT-N8000 LineageOS 23.2 preview changelog
 
+## 2026-12-26 — Call volume and USB debugging
+
+Build `1798279906` • LineageOS 23.2 • Android 16 • GT-N8000
+
+- In a cellular call, volume now follows the selected output. Switching between the speaker and the analog dock reapplies the current call level.
+- On GT-N8000, the lowest speaker and analog dock steps reduce the modem downlink by up to 12 dB. The highest step keeps the original gain. The adjustment resets when the call ends.
+- Enabled the legacy USB transport option for GT-N8000 userdebug builds so ADB can restart as root with SELinux Enforcing.
+
+### Verified on this ZIP
+
+- Updated from build `1797886056` in TWRP without wiping data. Verified the ZIP checksum on the tablet, read back BOOT, checked that recovery was unchanged and booted with SELinux Enforcing.
+- After restarting with a SIM, the tester confirmed audible volume control on both the speaker and the analog dock during a cellular call. The audio log showed all five gain levels on each route and a return to the speaker after undocking.
+- Switched ADB from shell to root and back with the same boot ID. ADB required authorization after the root restart. Three MTP-to-ADB-only round trips succeeded without unplugging the cable. This checks USB mode switching. File transfer needs separate validation.
+
+**Media playback on an empty dock:** Docking during video playback can send sound to the analog dock even when nothing is plugged into its headphone jack. If the tablet falls silent, undock to use the built-in speakers. The call-volume changes apply only to calls.
+
+[Release, downloads, SHA-256 and source files](https://github.com/html6405/android_device_samsung_n8000/releases/tag/lineage-23.2-20261226)
+
 ## 2026-12-05 — Ex4 boot splash and MediaCodec preview
 
 ROM package: `lineage-23.2-20261205-HTML6405-n8000.zip` (690,225,584 bytes)
