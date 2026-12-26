@@ -18,6 +18,11 @@ LOCAL_PATH := device/samsung/n8000
 
 DEVICE_PACKAGE_OVERLAYS += $(LOCAL_PATH)/overlay
 
+# Keep the USB transport in its SELinux domain on enforcing debug builds.
+ifeq ($(TARGET_BUILD_VARIANT),userdebug)
+$(call soong_config_set,lineage_adbd,debug_usb_transport,true)
+endif
+
 # Rootdir
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/rootdir/init.target.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.target.rc
